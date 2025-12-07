@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Signup</title>
+  <link rel="stylesheet" href="{% static 'style2.css' %}">
+</head>
+<body>
+<div class="container">
+  <h1>Signup</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <input name="username" placeholder="Username" required>
+    <input name="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+
+    <label for="role">Role</label>
+    <select name="role" id="role" required onchange="toggleFields()">
+      <option value="student">Student</option>
+      <option value="teacher">Class Teacher</option>
+      <option value="hod">HOD</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <div id="branchField" style="display:none;">
+      <label for="branch">Branch</label>
+      <select name="branch" id="branch">
+        <option value="CSE">Computer Science</option>
+        <option value="ECE">Electronics</option>
+        <option value="EEE">Electrical</option>
+        <option value="ME">Mechanical</option>
+      </select>
+    </div>
+
+    <div id="sectionField" style="display:none;">
+      <label for="section">Section</label>
+      <select name="section" id="section">
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+      </select>
+    </div>
+
+    <button type="submit">Signup</button>
+  </form>
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+
+  <p><a href="{% url 'login' %}">Login</a></p>
+</div>
+
+<script src="{% static 'signup.js' %}"></script>
+</body>
+</html>

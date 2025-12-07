@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Teacher Panel</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <h2>Teacher Panel - Approve Leaves</h2>
+  
+  {% if error %}
+  <p style="color: red;">{{ error }}</p>
+  {% endif %}
+  
+  <!-- Table 1: Pending Teacher Approval -->
+  <h3>Pending Teacher Approval</h3>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Student</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Reason</th>
+      <th>Action</th>
+    </tr>
+    {% for leave in pending_leaves %}
+    <tr>
+      <td>{{ leave.student.username }}</td>
+      <td>{{ leave.from_date }}</td>
+      <td>{{ leave.to_date }}</td>
+      <td>{{ leave.reason }}</td>
+      <td>
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="id" value="{{ leave.id }}">
+          <button type="submit" name="action" value="approve">Approve</button>
+          <button type="submit" name="action" value="reject">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5">No pending leave requests.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <!-- Table 2: HOD Status -->
+  <h3>HOD Decisions</h3>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Student</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Reason</th>
+      <th>Teacher Action</th>
+      <th>HOD Decision</th>
+      <th>Final Status</th>
+    </tr>
+    {% for leave in hod_processed_leaves %}
+    <tr>
+      <td>{{ leave.student.username }}</td>
+      <td>{{ leave.from_date }}</td>
+      <td>{{ leave.to_date }}</td>
+      <td>{{ leave.reason }}</td>
+      <td>{{ leave.status }}</td>
+      <td>
+        {% if leave.hod %}
+        {{ leave.hod.username }}
+        {% else %}
+        Waiting for HOD
+        {% endif %}
+      </td>
+      <td>{{ leave.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="7">No HOD processed leaves.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <p style="text-align:center;margin-top:12px;"><a href="{% url 'logout' %}">Logout</a></p>
+
+  <script src="{% static 'main.js' %}"></script>
+</body>
+</html>

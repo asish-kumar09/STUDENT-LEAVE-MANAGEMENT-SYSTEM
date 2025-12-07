@@ -1,0 +1,10 @@
+body { font-family: Arial, sans-serif; background:#f9f9f9; }
+table {
+  width:80%; margin:20px auto; border-collapse:collapse;
+  background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+th, td { padding:12px; border:1px solid #eee; text-align:center; }
+tr:nth-child(even){ background:#f5f7fb; }
+tr:hover { background:#eef3ff; }
+th { background:#4CAF50; color:#fff; }
+button { padding:8px 12px; margin:0 4px; }

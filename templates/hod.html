@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HOD Panel</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <h2>HOD Panel - Approve Leaves</h2>
+  
+  {% if error %}
+  <p style="color: red;">{{ error }}</p>
+  {% endif %}
+  
+  <!-- Table 1: Pending HOD Approval -->
+  <h3>Pending HOD Approval</h3>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Student</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Reason</th>
+      <th>Approved By Teacher</th>
+      <th>Action</th>
+    </tr>
+    {% for leave in pending_leaves %}
+    <tr>
+      <td>{{ leave.student.username }}</td>
+      <td>{{ leave.from_date }}</td>
+      <td>{{ leave.to_date }}</td>
+      <td>{{ leave.reason }}</td>
+      <td>
+        {% if leave.teacher %}
+          {{ leave.teacher.username }}
+        {% else %}
+          Not Reviewed
+        {% endif %}
+      </td>
+      <td>
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="id" value="{{ leave.id }}">
+          <button type="submit" name="action" value="approve">Approve</button>
+          <button type="submit" name="action" value="reject">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">No pending HOD approval requests.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <!-- Table 2: All Leaves Status -->
+  <h3>All Leaves Status</h3>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Student</th>
+      <th>From</th>
+      <th>To</th>
+      <th>Reason</th>
+      <th>Teacher Action</th>
+      <th>HOD Action</th>
+      <th>Final Status</th>
+    </tr>
+    {% for leave in all_leaves %}
+    <tr>
+      <td>{{ leave.student.username }}</td>
+      <td>{{ leave.from_date }}</td>
+      <td>{{ leave.to_date }}</td>
+      <td>{{ leave.reason }}</td>
+      <td>
+        {% if leave.teacher %}
+          {{ leave.teacher.username }} - {{ leave.status }}
+        {% else %}
+          Not Reviewed
+        {% endif %}
+      </td>
+      <td>
+        {% if leave.hod %}
+          {{ leave.hod.username }} - {{ leave.status }}
+        {% else %}
+          Waiting for HOD
+        {% endif %}
+      </td>
+      <td>{{ leave.status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="7">No leave requests available.</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <p style="text-align:center;margin-top:12px;"><a href="{% url 'logout' %}">Logout</a></p>
+
+  <script src="{% static 'main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Apply Leave</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <h2 style="text-align:center;margin-top:20px;">Apply for Leave</h2>
+  {% if error %}
+  <p style="color: red; font-weight: bold;text-align:center;margin-top:20px;">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" style="max-width:600px;margin:20px auto;">
+    {% csrf_token %}
+    <label>From Date</label>
+    <input type="date" name="from_date" required>
+
+    <label>To Date</label>
+    <input type="date" name="to_date" required>
+
+    <label>Reason</label>
+    <textarea name="reason" rows="5" required></textarea>
+
+    <button type="submit">Submit Leave</button>
+
+    <div style="margin-top:12px;text-align:center;">
+      <a href="{% url 'history' %}">View History</a> |
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </form>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>
